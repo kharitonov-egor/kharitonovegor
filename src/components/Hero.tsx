@@ -23,7 +23,7 @@ export default function Hero() {
     <section className="grid items-center gap-14 pt-8 sm:grid-cols-[1fr_auto] sm:gap-14 sm:pt-0">
       <div className="order-2 sm:order-1">
         <h1 className="text-[2.6rem] font-bold leading-tight tracking-tight text-fg">{l(profile.name)}</h1>
-        <div className="mt-6">
+        <div className="mt-8">
           <HeroBullets />
         </div>
         <nav
