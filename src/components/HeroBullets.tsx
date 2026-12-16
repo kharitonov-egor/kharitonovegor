@@ -14,11 +14,11 @@ export default function HeroBullets() {
   return (
     <ul className="max-w-[39rem] space-y-2.5 text-[17px] leading-relaxed text-fg/90">
       <li className={BULLET}>
-        {l({ en: 'SWE for 1.5 years at ', ru: '1,5 года разработчиком в стартапах ' })}
+        {l({ en: 'Lead Software Engineer at VC Solutions, an ', ru: 'Ведущий разработчик в VC Solutions, стартапе ' })}
         <BrandLink brand={embarc} Mark={EmbarcMark}>
           Embarc Collective
         </BrandLink>
-        {l({ en: ' startups', ru: '' })}
+        {l({ en: ' startup', ru: '' })}
       </li>
       <li className={BULLET}>
         {l({ en: '3rd-year CS + Math student at the ', ru: '3-й курс, CS и математика в ' })}

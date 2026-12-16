@@ -66,8 +66,7 @@ html::-webkit-scrollbar-thumb:hover {
 
 @layer components {
   .link,
-  .rich a,
-  .post a {
+  .rich a {
     text-decoration: underline;
     text-decoration-color: rgb(var(--accent) / 0.5);
     text-decoration-thickness: 1px;
@@ -76,8 +75,7 @@ html::-webkit-scrollbar-thumb:hover {
   }
 
   .link:hover,
-  .rich a:hover,
-  .post a:hover {
+  .rich a:hover {
     color: rgb(var(--accent));
     text-decoration-color: rgb(var(--accent));
   }
@@ -94,71 +92,6 @@ html::-webkit-scrollbar-thumb:hover {
     pointer-events: none;
     opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .post {
-    line-height: 1.75;
-  }
-
-  .post h2 {
-    margin: 2.5rem 0 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-
-  .post h3 {
-    margin: 2rem 0 0.5rem;
-    font-weight: 600;
-  }
-
-  .post p,
-  .post ul,
-  .post ol,
-  .post pre,
-  .post blockquote {
-    margin: 1rem 0;
-  }
-
-  .post ul {
-    list-style: disc;
-    padding-left: 1.25rem;
-  }
-
-  .post ol {
-    list-style: decimal;
-    padding-left: 1.25rem;
-  }
-
-  .post li {
-    margin: 0.35rem 0;
-  }
-
-  .post code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875em;
-    background: rgb(var(--card));
-    border: 1px solid rgb(var(--line));
-    border-radius: 0.375rem;
-    padding: 0.1rem 0.3rem;
-  }
-
-  .post pre {
-    overflow-x: auto;
-    background: rgb(var(--card));
-    border: 1px solid rgb(var(--line));
-    border-radius: 0.75rem;
-    padding: 1rem;
-  }
-
-  .post pre code {
-    border: 0;
-    padding: 0;
-  }
-
-  .post blockquote {
-    border-left: 2px solid rgb(var(--accent));
-    padding-left: 1rem;
-    color: rgb(var(--muted));
   }
 }
 

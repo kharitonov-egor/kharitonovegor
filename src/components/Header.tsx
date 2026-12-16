@@ -1,7 +1,6 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/lang'
 import { useT } from '../i18n/ui'
-import { navPages } from '../lib/pages'
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
 
@@ -16,18 +15,6 @@ export default function Header({ onOpenPalette }: { onOpenPalette: () => void })
           ~/egor
         </Link>
         <nav className="flex items-center gap-4 sm:gap-5">
-          <div className="hidden items-center gap-5 sm:flex">
-            {navPages.map((page) => (
-              <NavLink
-                key={page.to}
-                to={page.to}
-                viewTransition
-                className={({ isActive }) => `transition-colors hover:text-fg ${isActive ? 'text-accent' : 'text-muted'}`}
-              >
-                {t(page.key)}
-              </NavLink>
-            ))}
-          </div>
           <button
             type="button"
             onClick={toggleLang}

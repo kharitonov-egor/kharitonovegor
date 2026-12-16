@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { experience } from '../data/Experience'
 import { leadership } from '../data/Leadership'
-import { nowItems } from '../data/now'
 import { orgs } from '../data/orgs'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
@@ -19,13 +18,6 @@ const PROMPT = 'guest@egor:~$'
 const PAGES: Record<string, string> = {
   home: '/',
   '~': '/',
-  now: '/now',
-  uses: '/uses',
-  writing: '/writing',
-  guestbook: '/guestbook',
-  resume: '/resume',
-  tutoring: '/tutoring',
-  pipeline: '/projects/order-pipeline',
 }
 
 const LINKS: Record<string, string> = {
@@ -49,7 +41,6 @@ const FILES: Record<string, () => string> = {
       )
       .join('\n\n'),
   'projects.md': () => projects.map((p) => `- ${p.title}: ${p.blurb.en}\n  ${p.href}`).join('\n'),
-  'now.md': () => nowItems.map((item) => `- ${item.en}`).join('\n'),
   'techx.md': () =>
     `TechX Florida 2025, Nov 8 at USF.\n${techxStats.attendees} attendees, ${techxStats.registrations} registrations, ${techxStats.talks} talks.\nhttps://techxflorida.com/2025/report`,
   'contact.md': () =>
@@ -60,7 +51,6 @@ const FILES: Record<string, () => string> = {
       `telegram  ${profile.telegramUrl}`,
       `call      ${profile.calUrl}`,
     ].join('\n'),
-  'resume.pdf': () => 'resume.pdf: binary file. Try `open resume`.',
 }
 
 const HELP = `Commands:
