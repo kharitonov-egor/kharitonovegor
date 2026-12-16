@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { profile } from '../data/profile'
 import { useLang, useLocalize } from '../i18n/lang'
 import { useT } from '../i18n/ui'
-import { footerPages, navPages } from './pages'
 import { useCopyEmail } from './useCopyEmail'
 
 export type CommandGroup = 'pages' | 'actions' | 'links'
@@ -27,29 +26,11 @@ export function useCommands(openTerminal: () => void): Command[] {
   const copyEmail = useCopyEmail()
 
   return useMemo(() => {
-    const go = (to: string, state?: unknown) => () => navigate(to, { viewTransition: true, state })
+    const goHome = () => navigate('/', { viewTransition: true })
     const open = (url: string) => () => window.open(url, '_blank', 'noopener,noreferrer')
 
     const pages: Command[] = [
-      { id: 'home', group: 'pages', label: capitalize(t('home')), hint: '/', keywords: 'home index main главная', run: go('/') },
-      ...[...navPages, ...footerPages].map(
-        (page): Command => ({
-          id: page.to,
-          group: 'pages',
-          label: capitalize(t(page.key)),
-          hint: page.to,
-          keywords: `${page.to} ${page.key}`,
-          run: go(page.to),
-        }),
-      ),
-      {
-        id: 'case-study',
-        group: 'pages',
-        label: l({ en: 'Order pipeline case study', ru: 'Кейс: пайплайн заказов' }),
-        hint: '/projects/order-pipeline',
-        keywords: 'project pipeline stablein case study пайплайн',
-        run: go('/projects/order-pipeline'),
-      },
+      { id: 'home', group: 'pages', label: capitalize(t('home')), hint: '/', keywords: 'home index main главная', run: goHome },
     ]
 
     const actions: Command[] = [
@@ -60,14 +41,6 @@ export function useCommands(openTerminal: () => void): Command[] {
         hint: profile.email,
         keywords: 'email mail contact почта',
         run: () => void copyEmail(),
-      },
-      {
-        id: 'print-resume',
-        group: 'actions',
-        label: l({ en: 'Print résumé', ru: 'Распечатать резюме' }),
-        hint: 'pdf',
-        keywords: 'resume cv print pdf резюме',
-        run: go('/resume', { print: true }),
       },
       {
         id: 'toggle-lang',

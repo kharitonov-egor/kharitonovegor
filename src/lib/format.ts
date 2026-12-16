@@ -8,14 +8,6 @@ export function formatMonth(value: string, lang: Lang): string {
     .replace(' г.', '')
 }
 
-export function formatDate(value: string, lang: Lang): string {
-  const [year, month, day] = value.split('-').map(Number)
-  if (!year || !month || !day) return value
-  return new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(Date.UTC(year, month - 1, day)))
-    .replace(' г.', '')
-}
-
 export function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, '')
 }
